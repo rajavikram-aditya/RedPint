@@ -3,10 +3,12 @@
   "services": {
     "frontend": {
       "root": "frontend",
+      "framework": "tanstack-start",
       "buildCommand": "npm run build"
     },
     "backend": {
       "root": "backend",
+      "framework": "express",
       "entrypoint": "server.js"
     }
   },
