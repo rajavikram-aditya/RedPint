@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Building2,
   Clock3,
-  Droplet,
   Heart,
   HeartPulse,
   MapPin,
@@ -58,10 +57,8 @@ function EntryScreen() {
       <div className="landing-orb landing-orb-two" aria-hidden="true" />
 
       <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-5 pb-5 pt-6 sm:px-8 lg:px-10">
-        <div className="flex items-center gap-3">
-          <span className="grid size-11 place-items-center rounded-2xl gradient-pint text-primary-foreground shadow-lift">
-            <Droplet className="size-5" strokeWidth={2.6} />
-          </span>
+        <div className="flex items-center gap-2.5">
+          <img src="/redpint-logo.png" alt="RedPint" className="size-12 object-contain drop-shadow-sm" />
           <div>
             <p className="font-display text-lg font-black leading-none tracking-tight">RedPint</p>
             <p className="mt-1 font-mono text-[0.56rem] font-bold uppercase tracking-[0.22em] text-muted-foreground">

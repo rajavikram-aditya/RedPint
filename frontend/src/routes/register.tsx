@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
-import { BellRing, ShieldCheck, ArrowLeft, Droplet, UploadCloud, FileText, X } from "lucide-react";
+import { BellRing, ShieldCheck, ArrowLeft, UploadCloud, FileText, X } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
@@ -120,9 +120,7 @@ function Register() {
     <div className="min-h-screen bg-background px-5 py-12">
       {/* Logo */}
       <div className="flex items-center gap-2.5 justify-center mb-8">
-        <span className="grid size-8 place-items-center rounded-sm gradient-pint text-primary-foreground">
-          <Droplet className="size-4" strokeWidth={2.4} />
-        </span>
+        <img src="/redpint-logo.png" alt="RedPint" className="size-10 object-contain" />
         <span className="font-display text-lg font-extrabold tracking-tight">RedPint</span>
       </div>
 

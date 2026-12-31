@@ -6,7 +6,7 @@ import api from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Droplet, ArrowLeft, Building2, ShieldCheck, Clock } from "lucide-react";
+import { ArrowLeft, Building2, ShieldCheck, Clock } from "lucide-react";
 
 export const Route = createFileRoute("/hospital-register")({
   head: () => ({
@@ -100,9 +100,7 @@ function HospitalRegister() {
     <div className="flex min-h-screen flex-col items-center justify-center bg-background px-5 py-12">
       {/* Logo */}
       <div className="flex items-center gap-2.5 mb-8">
-        <span className="grid size-8 place-items-center rounded-sm gradient-pint text-primary-foreground">
-          <Droplet className="size-4" strokeWidth={2.4} />
-        </span>
+        <img src="/redpint-logo.png" alt="RedPint" className="size-10 object-contain" />
         <span className="font-display text-lg font-extrabold tracking-tight">RedPint</span>
       </div>
 

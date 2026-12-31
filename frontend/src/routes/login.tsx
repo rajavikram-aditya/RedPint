@@ -13,7 +13,6 @@ import {
   ArrowRight,
   Building2,
   Check,
-  Droplet,
   Eye,
   EyeOff,
   Heart,
@@ -109,9 +108,7 @@ function Login() {
               className="group inline-flex items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-ink"
               aria-label="Back to RedPint home"
             >
-              <span className="grid size-11 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-lift transition-transform duration-200 group-hover:scale-105">
-                <Droplet className="size-5" strokeWidth={2.6} />
-              </span>
+              <img src="/redpint-logo.png" alt="RedPint" className="size-12 object-contain transition-transform duration-200 group-hover:scale-105" />
               <span>
                 <span className="block font-display text-lg font-black leading-none tracking-tight">
                   RedPint
@@ -173,9 +170,7 @@ function Login() {
               <ArrowLeft className="size-4" /> Home
             </button>
             <div className="flex items-center gap-2 lg:hidden">
-              <span className="grid size-8 place-items-center rounded-xl gradient-pint text-primary-foreground">
-                <Droplet className="size-4" />
-              </span>
+              <img src="/redpint-logo.png" alt="RedPint" className="size-9 object-contain" />
               <span className="font-display text-base font-black tracking-tight">RedPint</span>
             </div>
           </div>

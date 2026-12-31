@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🩸 RedPint
+<img src="./frontend/public/redpint-logo.png" alt="RedPint Logo" width="140" />
+
+# RedPint
 
 ### Real-Time Blood Donor–Hospital Matching Platform
 
