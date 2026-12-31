@@ -13,6 +13,8 @@ serviceAccountKey.json
 # Build output
 dist/
 build/
+.output/
+.vercel/
 
 # OS files
 .DS_Store

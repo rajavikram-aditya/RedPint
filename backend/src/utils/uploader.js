@@ -1,18 +1,30 @@
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
 
-const uploadsBaseDir = path.join(__dirname, '../../uploads');
+// Use /tmp on Vercel (serverless filesystem is read-only outside /tmp)
+const uploadsBaseDir = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'redpint-uploads')
+  : path.join(__dirname, '../../uploads');
+
+function ensureDir(dir) {
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+}
 
 function getMulterUploader(folderName) {
   const targetDir = path.join(uploadsBaseDir, folderName);
-  if (!fs.existsSync(targetDir)) {
-    fs.mkdirSync(targetDir, { recursive: true });
-  }
 
   const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-      cb(null, targetDir);
+      try {
+        ensureDir(targetDir);
+        cb(null, targetDir);
+      } catch (err) {
+        cb(err);
+      }
     },
     filename: (req, file, cb) => {
       const ext = path.extname(file.originalname);

@@ -91,7 +91,7 @@ exports.getProfile = asyncHandler(async (req, res) => {
  * Update donor profile fields.
  */
 exports.updateProfile = asyncHandler(async (req, res) => {
-  const allowedFields = ['name', 'phone', 'latitude', 'longitude'];
+  const allowedFields = ['name', 'phone', 'latitude', 'longitude', 'lastDonationDate'];
   const updates = {};
   allowedFields.forEach((field) => {
     if (req.body[field] !== undefined) {

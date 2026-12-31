@@ -50,6 +50,7 @@ function Login() {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
@@ -239,6 +240,40 @@ function Login() {
                     Admin
                   </button>
                 </div>
+              </div>
+
+              {/* Quick-Fill Demo Credentials Helper */}
+              <div className="mb-5 flex items-center justify-between rounded-xl border border-primary/20 bg-primary/5 px-3.5 py-2.5 text-xs">
+                <div className="truncate pr-2">
+                  <span className="font-semibold text-foreground">
+                    {isAdmin ? "Admin Demo:" : isHospital ? "Hospital Demo:" : "Donor Demo:"}
+                  </span>{" "}
+                  <span className="font-mono text-primary font-medium">
+                    {isAdmin
+                      ? "admin@redpint.app"
+                      : isHospital
+                      ? "kem@hospital.org"
+                      : "rohan.kumar518@example.com"}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (isAdmin) {
+                      setValue("email", "admin@redpint.app");
+                      setValue("password", "password123");
+                    } else if (isHospital) {
+                      setValue("email", "kem@hospital.org");
+                      setValue("password", "password123");
+                    } else {
+                      setValue("email", "rohan.kumar518@example.com");
+                      setValue("password", "password123");
+                    }
+                  }}
+                  className="shrink-0 rounded-lg bg-primary px-2.5 py-1 text-[11px] font-bold text-primary-foreground transition-all hover:bg-primary/90 shadow-xs"
+                >
+                  Fill credentials
+                </button>
               </div>
 
               <form onSubmit={handleSubmit(onSubmit)} noValidate>

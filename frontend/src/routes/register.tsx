@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
-import { BellRing, ShieldCheck, ArrowLeft, Droplet } from "lucide-react";
+import { BellRing, ShieldCheck, ArrowLeft, Droplet, UploadCloud, FileText, X } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
@@ -40,6 +40,8 @@ function Register() {
   const [alerts, setAlerts] = useState(true);
   const [drives, setDrives] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
+  const [docFile, setDocFile] = useState<File | null>(null);
+  const [docDataUrl, setDocDataUrl] = useState<string | null>(null);
 
   const {
     register,
@@ -79,6 +81,27 @@ function Register() {
       });
 
       if (res.data?.success) {
+        // Save uploaded document in local session storage (never database)
+        if (docFile && docDataUrl) {
+          try {
+            const newDoc = {
+              name: docFile.name,
+              size: docFile.size,
+              type: docFile.type,
+              category: "Registration Document",
+              uploadedAt: new Date().toISOString(),
+              dataUrl: docDataUrl,
+              isClientOnly: true,
+            };
+            localStorage.setItem(
+              `redpint_temp_doc_${data.email}`,
+              JSON.stringify(newDoc)
+            );
+          } catch {
+            // ignore storage quota error
+          }
+        }
+
         setSession(res.data.token, "donor", res.data.donor);
         toast.success("Registration successful!", {
           description: "Welcome to RedPint response network.",
@@ -216,6 +239,69 @@ function Register() {
                 aria-label="Drive invitations"
               />
             </div>
+          </div>
+
+          <div className="mt-8 rounded-lg border border-border bg-surface p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-semibold">Verification document (Optional)</p>
+                <p className="text-xs text-muted-foreground">
+                  Upload an ID proof or blood donation card for instant verification.
+                </p>
+              </div>
+              <span className="text-[11px] font-semibold text-primary uppercase tracking-wider">
+                Live Demo
+              </span>
+            </div>
+
+            {docFile ? (
+              <div className="mt-3 flex items-center justify-between rounded-md border border-primary/30 bg-primary/5 p-3">
+                <div className="flex items-center gap-2.5 truncate">
+                  <FileText className="size-5 text-primary shrink-0" />
+                  <div className="truncate">
+                    <p className="truncate text-xs font-bold">{docFile.name}</p>
+                    <p className="text-[10px] text-muted-foreground">
+                      {(docFile.size / 1024 / 1024).toFixed(2)} MB
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDocFile(null);
+                    setDocDataUrl(null);
+                  }}
+                  className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
+            ) : (
+              <label className="mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-md border-2 border-dashed border-border py-4 text-xs font-semibold text-muted-foreground transition-colors hover:border-primary/50 hover:bg-muted/40">
+                <UploadCloud className="size-4 text-primary" />
+                <span>Select ID / Certificate file</span>
+                <input
+                  type="file"
+                  accept=".pdf,image/png,image/jpeg,image/webp,image/jpg"
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) {
+                      if (file.size > 10 * 1024 * 1024) {
+                        toast.error("File exceeds 10MB limit");
+                        return;
+                      }
+                      setDocFile(file);
+                      const reader = new FileReader();
+                      reader.onload = (ev) => {
+                        setDocDataUrl(ev.target?.result as string);
+                      };
+                      reader.readAsDataURL(file);
+                    }
+                  }}
+                />
+              </label>
+            )}
           </div>
 
           <Button type="submit" size="lg" className="mt-8 w-full font-bold" disabled={isLoading}>

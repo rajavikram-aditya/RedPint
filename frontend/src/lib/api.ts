@@ -1,7 +1,10 @@
 import axios from "axios";
 
 // Determine the base URL depending on the environment
-const baseURL = import.meta.env['VITE_API_URL'] || "http://localhost:5001/api";
+// On Vercel (Services), /api is routed to the Express backend on the same origin.
+const baseURL =
+  import.meta.env["VITE_API_URL"] ||
+  (import.meta.env.DEV ? "http://localhost:5001/api" : "/api");
 
 const api = axios.create({
   baseURL,
