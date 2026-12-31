@@ -23,20 +23,20 @@ export const Route = createFileRoute("/")({
 });
 
 function EntryScreen() {
-  const { user, role, loading } = useAuth();
+  const { profile, role, loading } = useAuth();
   const navigate = useNavigate();
 
   // If already authenticated, redirect to the correct dashboard.
   useEffect(() => {
     if (loading) return;
-    if (user && role === "donor") {
+    if (profile && role === "donor") {
       navigate({ to: "/donor/dashboard" });
-    } else if (user && role === "hospital") {
+    } else if (profile && role === "hospital") {
       navigate({ to: "/hospital/dashboard" });
-    } else if (user && role === "admin") {
+    } else if (profile && role === "admin") {
       navigate({ to: "/admin/dashboard" });
     }
-  }, [user, role, loading, navigate]);
+  }, [profile, role, loading, navigate]);
 
   if (loading) {
     return (
@@ -46,7 +46,7 @@ function EntryScreen() {
     );
   }
 
-  if (user && role) return null;
+  if (profile && role) return null;
 
   const goToLogin = (selectedRole: "donor" | "hospital") => {
     navigate({ to: "/login", search: { role: selectedRole } });

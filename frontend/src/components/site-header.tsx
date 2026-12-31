@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Droplet, Menu, LogOut, User, Sun, Moon } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth-context";
@@ -24,8 +24,12 @@ const HOSPITAL_NAV = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
-  const [theme, setLocalTheme] = useState(() => typeof window !== "undefined" ? getTheme() : "light");
+  const [theme, setLocalTheme] = useState<"light" | "dark">("light");
   const { role, profile, logout } = useAuth();
+
+  useEffect(() => {
+    setLocalTheme(getTheme());
+  }, []);
 
   const toggleTheme = () => {
     const next = theme === "light" ? "dark" : "light";

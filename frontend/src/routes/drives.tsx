@@ -28,7 +28,7 @@ function Drives() {
   });
 
   const queryClient = useQueryClient();
-  const { user, profile, role } = useAuth();
+  const { profile, role } = useAuth();
 
   const registerMutation = useMutation({
     mutationFn: async (driveId: string) => {
