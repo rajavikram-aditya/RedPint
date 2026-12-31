@@ -4,7 +4,11 @@ export function getTheme(): "light" | "dark" {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
+export function applyTheme(theme: "light" | "dark") {
+  document.documentElement.classList.toggle("dark", theme === "dark");
+}
+
 export function setTheme(theme: "light" | "dark") {
   localStorage.setItem("redpint-theme", theme);
-  document.documentElement.classList.toggle("dark", theme === "dark");
+  applyTheme(theme);
 }

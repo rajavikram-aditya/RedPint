@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -14,7 +15,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider, useAuth } from "@/lib/auth-context";
-import { getTheme, setTheme } from "@/lib/theme";
+import { applyTheme, getTheme } from "@/lib/theme";
 
 function NotFoundComponent() {
   return (
@@ -132,10 +133,15 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
-    setTheme(getTheme());
-  }, []);
+    if (pathname === "/") {
+      applyTheme("light");
+    } else {
+      applyTheme(getTheme());
+    }
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>
