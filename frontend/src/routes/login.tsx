@@ -356,15 +356,21 @@ function Login() {
               </div>
             </div>
 
-            <p className="mt-7 text-center text-sm text-muted-foreground">
-              Don&apos;t have an account?{" "}
-              <Link
-                to={isDonor ? "/register" : isHospital ? "/hospital-register" : "/register"}
-                className="font-bold text-primary transition-colors hover:text-primary/80 hover:underline"
-              >
-                Register as {roleLabel}
-              </Link>
-            </p>
+            {isAdmin ? (
+              <p className="mt-7 text-center text-xs text-muted-foreground">
+                Admin accounts are provisioned manually by the system administrator.
+              </p>
+            ) : (
+              <p className="mt-7 text-center text-sm text-muted-foreground">
+                Don&apos;t have an account?{" "}
+                <Link
+                  to={isDonor ? "/register" : "/hospital-register"}
+                  className="font-bold text-primary transition-colors hover:text-primary/80 hover:underline"
+                >
+                  Register as {roleLabel}
+                </Link>
+              </p>
+            )}
           </div>
 
           <div className="flex items-center justify-between border-t border-border/80 pt-5 font-mono text-[0.58rem] uppercase tracking-[0.15em] text-muted-foreground/70">
